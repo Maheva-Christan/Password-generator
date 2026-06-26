@@ -1,63 +1,155 @@
 # Password Generator
 
-A simple and secure comand-line password generator written in Python.
+A portable and secure comand-line password generator written in Python.
 
-This project allows users to generate strong random passwords or create memorable passwords from secret sentences. It was designed with simplicity, portability, and security in mind, using only Python's standard library.
+This project allows users to generate strong passwords using multiple generation methods while relying exclusively on Python's standard library. It was designed for educational purposes, portability, and cybersecurity practice.
 
 ---
 
 ## Features
 
-- Generate cryptographically secure random passwords.
-- Create passwords from custom secret sentences.
-- Choose which character categories to include
+### Random Password Generatioon
+
+- Generate cryptographically secure passwords using Python's `secrets` module.
+- Exclude ambiguous characters such as:
+
+```text
+0 O o I l 1 |
+```
+
+- Generate multiple passwords in a single execution.
+- Display  the estimated entropy of generated passwords.
+
+### Password Pattern Generation
+
+Generate passwords according to a custom model.
+
+Choose which character categories to include:
   - Letters
   - Digits
-  - Punctuation symbols
-- Automatically generate passwords with random lengths.
-- Secure randomness using Python's built-in `secrets` module.
-- Input validation to prevent invalid user entries.
-- No external dependencies required.
-- Cross-platform support (Windows, Linux, macOS).
+  - Symbols
 
----
+Exapmple:
 
-## How It Works
+```text
+Model: LLLSDDSL
+Generated password: AbC@73!x
+```
 
-The program offers two modes:
+Supported pattern symbols:
 
-### 1. Random Password Generation
+| Symbol | Description |
+|:------:|:-----------:|
+| L | Letter |
+| D | Digit |
+| S | Symbol |
 
-The user chooses which types of characters should be included in the password:
+### Secret Sentence Mode
 
-- Letters (`a-z`, `A-Z`)
-- Digits (`0-9`)
-- Symbols (`!@#$|...`)
-
-The user can either:
-
-- Specify the desired password length.
-- Let the program randomly choose a secure length.
-
-The password is the generated using Python's module, which relies on the operating system's secure random number generator.
-
-### 2. Secret Sentence Mode
-
-The user enters a sentence or phrase.
-
-The program transforms each character into alternative characters according to predefined equivalence rules.
+Create memorable passwords from user-defined sentences.
 
 Example:
 
 ```text
 Input:
-My secret sentence
+My favorite game
 
 Output:
-MY.$3cr37.$3#t3nCe
+MY.f4v0r173.g4M3
 ```
 
-Short sentences are automatically extend to improve password strength.
+Short sentences are automatically extended to improve security.
+
+### Passphrase Generation
+
+Generate secure passphrases using a wordlist.
+
+Example:
+
+```text
+River-Tiger-Moon-Forest
+```
+
+#### Features
+
+- Unique words only.
+- Custom number of words.
+- Entropy estimation.
+
+### Session History
+
+- Keep track of all generated passwords during the current session.
+- Display generation history.
+- Clear history at any time
+
+### Backup System
+
+- Save the session history into timestamped backup files.
+- Automatic creation of the backup directory
+
+```text
+Backup_2026-06-25_15-12-08.txt
+```
+
+---
+
+## How It Works
+
+The program uses Python's `secrets` module to generate cryptographically secure random values.
+
+Unlike the `random` module, `secrets` relies on the operating system's secure random number generator, making generated password suitable for real-world security applications.
+
+The application offers several generation modes:
+
+1. Completely random passwords.
+
+2. Pattern-based passwords.
+
+3. Secret sentence transformation.
+
+4. Passphrase generation.
+
+Every generated password is automatically stored in the current session history.
+
+---
+
+## Project Structure
+
+```text
+password-generator/
+|
+|--- main.py
+|--- constants.py
+|--- README.md
+|--- LICENSE
+|
+|--- src/
+|    |--- generators/
+|    |    |--- __init.py
+|    |    |--- model_generator.py
+|    |    |--- passphrase.py
+|    |    |--- random_generator.py
+|    |    |--- secret_sentence.py
+|    |
+|    |--- menus/
+|    |    |--- __init__.py
+|    |    |--- passphrase_menu.py
+|    |    |--- random_menu.py
+|    |    |--- secret_menu.py
+|    |
+|    |--- utils/
+|    |    |--- __init__.py
+|    |    |--- entropy.py
+|    |    |--- history.py
+|    |    |--- Utils.py
+|    |
+|    |--- constants.py
+|
+|--- data/
+|    |--- passphrase_wordlist.txt
+|
+|--- Backup/
+```
 
 ---
 
@@ -67,7 +159,11 @@ Clone the repository
 
 ```bash
 git clone https://github.com/Maheva-Christan/password-generator.git
+```
 
+Move into the directory
+
+```bash
 cd password-generator
 ```
 
@@ -89,76 +185,41 @@ Launch the program
 python main.py
 ```
 
-You will be prompted to choose a mode:
+No additional installation is required.
+
+Main menu example
 
 ```text
 1) Random password
 2) A secret sentence
-3) Exit
+3) Passphrase
+4) History
+5) Clear the history
+6) Clear the terminal
+7) Exit
 ```
 
-### Example (Random Password)
-
-```text
-Would you want to add letters into the password [Y/N]
-[Y/N]--> Y
-
-Would you want to add digits into the password [Y/N]
-[Y/N]--> Y
-
-Would you want to add punctuation into the password [Y/N]
-[Y/N]--> Y
-
-
-Would you want to precise the size of the password[Y/N]:
-[Y/N]--> Y
-[size]--> 16
-
-password: S?2qD*xR&@%7c2Jl
-
-Would your want to continue to generate or stop now[Y:continue/N:stop]
-[Y/N]--> Y
-
-password: ]QF>1gY5^^(jx\|(
-
-Would your want to continue to generate or stop now[Y:continue/N:stop]
-[Y/N]--> N
-```
-
-### Example (Secret Sentence)
-
-```text
-Enter the sentence for the password
-
---> My favorite game
-
-password: My*f@vORIt3_94Me
-```
-
-Type:
-
-```text
-\exit
-```
-
-to quit the program
+Follow the on-screen instructions to generate passwords.
 
 ---
 
 ## Responsible Use
 
-This software is intended for legitimate and ethical purposes only.
+This project is intended exclusively for legal, ethical, and educational purposes.
 
-Users are responsible for how generated passwords are used.
+Users are solely responsible for how generated passwords are used.
 
 The author is not responsible for:
 
 - Loss of accounts.
-- Misuse of generated passwords.
-- Unauthorized access to systems.
-- Any damages resulting from improper use.
 
-Always follow applicable laws and ethical guidelines.
+- Misuse of generated passwords.
+
+- Unauthorized access to systems.
+
+- Any damage caused by improper use of this software.
+
+Always comply with local laws and ethical guidelines.
 
 ---
 
@@ -166,43 +227,58 @@ Always follow applicable laws and ethical guidelines.
 
 Current limitations include:
 
-- Generated passwords are not automatically saved.
-- Passwords are not encrypted or stored securly.
-- No password strength evaluation is included.
-- No graphical user interface (GUI).
+- Password backups are stored in plain text and are not encrypted.
+
+- No integrated password manager.
+
 - No clipboard integration.
-- Secret sentence transformations rely on predefined character mappings.
+
+- No graphical user interface.
+
+- Session history is lost if not manually saved.
+
+- Passphrase quality depends on the provided wordlist.
 
 ---
 
 ## Educational Purpose
 
-This project was primarily developed for educational purposes.
+This project was primarily developed as a learning exercise in Python and cybersecurity.
 
-Its objectives include learning and practicing:
+Concepts explored include:
 
-- Python programming.
-- Functions and modular code.
-- Input validation.
+- Secure randomness.
+
+- Password generation techniqes.
+
+- Entropy estimation.
+
+- File handling.
+
 - Exception handling.
-- Secure randomness using the `secrets` module.
-- String manipulation.
-- Command-line interface development.
 
-This project is part of a broader learning journey in Python and cybersecurity.
+- Input validation.
+
+- Modular software design.
+
+- Session management.
+
+- Cross-platform compatibility.
+
+- Command-line application development.
 
 ---
 
 ## Future Imporvements
 
-Possible future improvements include:
+Planed or future improvements:
 
-- Export generated passwords to encrypted storage.
-- Improve sentence transformation algorithms.
-- Add customizable password policies.
-- Allow users to create custom character mappings.
-- Add support for configuration files.
-- Refactor the project into multiple modules.
+- Memorable password generation.
+
+- Export to encrypted storage.
+
+- Password strength auditing against common passwords.
+
 - Integrate this project into a larger cybersecurity toolkit.
 
 ---
