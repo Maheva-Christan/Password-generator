@@ -158,7 +158,7 @@ password-generator/
 Clone the repository
 
 ```bash
-git clone https://github.com/Maheva-Christan/password-generator.git
+git clone https://github.com/M-Christan/password-generator.git
 ```
 
 Move into the directory
